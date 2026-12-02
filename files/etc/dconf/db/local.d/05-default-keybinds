@@ -28,12 +28,12 @@ name='Switch to host display'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5]
 binding='<Control><Alt><Super>c'
-command='mise monitor:init'
+command='monitor-layout normal'
 name='Normal monitor config'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6]
 binding='<Control><Alt><Super>b'
-command='mise monitor:virtual-primary'
+command='monitor-layout virtual-primary'
 name='Virtual Display Primary'
 
 [org/gnome/desktop/wm/keybindings]

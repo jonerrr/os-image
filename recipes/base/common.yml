@@ -20,7 +20,8 @@ modules:
         # remote access
         - tailscale
         - Sunshine
-        - https://github.com/joshuar/go-hass-agent/releases/download/v14.3.1/go-hass-agent-14.3.1-1.x86_64.rpm
+        # TODO: if i add this back, setup renovate version tracking or use flatpak
+        # - https://github.com/joshuar/go-hass-agent/releases/download/v14.3.1/go-hass-agent-14.3.1-1.x86_64.rpm
         # development
         - distrobox
         - mise
@@ -132,6 +133,9 @@ modules:
         - app-dev.lizardbyte.app.Sunshine.service
         - mise-update.timer
         - distrobox-upgrade.timer
+      masked:
+        - gcr-ssh-agent.socket
+        - gcr-ssh-agent.service
     system:
       enabled:
         - var-swap-swapfile.swap

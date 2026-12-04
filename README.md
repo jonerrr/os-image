@@ -4,6 +4,7 @@ My personal bootc Fedora Silverblue image, created with BlueBuild. Some notable 
 
 - VFIO configuration for a second nvidia GPU
 - 4k virtual monitor
+- zram is replaced with a 16 GiB Btrfs swapfile and zswap
 
 ## Installation
 

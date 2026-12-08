@@ -1,12 +1,10 @@
 [Unit]
-Description=Backup libvirt VM XML configurations
-After=network.target libvirtd.service
-Wants=libvirtd.service
+Description=Back up libvirt QEMU configuration
 
 [Service]
 Type=oneshot
-User=root
-ExecStartPre=/bin/mkdir -p /var/home/jonah/qemu
-ExecStart=/bin/rm -rf /var/home/jonah/qemu/*
-ExecStart=/bin/cp -a /etc/libvirt/qemu/. /var/home/jonah/qemu/
-ExecStartPost=/bin/chown -R jonah:jonah /var/home/jonah/qemu
+StateDirectory=libvirt-qemu-backup
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=yes
+ExecStart=/usr/bin/rsync --archive --delay-updates --delete-delay /etc/libvirt/qemu/ /var/lib/libvirt-qemu-backup/qemu/
